@@ -156,30 +156,96 @@ class AdminManager:
         friday_entry.place(x=20, y=320)
         # -------
 
-        # osmos price
-        osmos_lbl = ctk.CTkLabel(bonus_frame, text="Saturday:", font=("Arial", 14, "bold"),
+        # saturday bonus
+        saturday_lbl = ctk.CTkLabel(bonus_frame, text="Saturday:", font=("Arial", 14, "bold"),
                                  text_color=self.LABEL_TEXT_COLOR)
-        osmos_entry = ctk.CTkEntry(bonus_frame, placeholder_text="Value", width=450)
+        saturday_entry = ctk.CTkEntry(bonus_frame, placeholder_text="Value", width=450)
 
-        osmos_lbl.place(x=20, y=350)
-        osmos_entry.place(x=20, y=380)
+        saturday_lbl.place(x=20, y=350)
+        saturday_entry.place(x=20, y=380)
         # -------
 
-        # magic price
-        magic_lbl = ctk.CTkLabel(bonus_frame, text="Sunday:", font=("Arial", 14, "bold"),
+        # sunday bonus
+        sunday_lbl = ctk.CTkLabel(bonus_frame, text="Sunday:", font=("Arial", 14, "bold"),
                                  text_color=self.LABEL_TEXT_COLOR)
-        magic_entry = ctk.CTkEntry(bonus_frame, placeholder_text="Value", width=450)
+        sunday_entry = ctk.CTkEntry(bonus_frame, placeholder_text="Value", width=450)
 
-        magic_lbl.place(x=20, y=410)
-        magic_entry.place(x=20, y=440)
+        sunday_lbl.place(x=20, y=410)
+        sunday_entry.place(x=20, y=440)
         # -------
 
-        mixture_save_btn = ctk.CTkButton(bonus_frame, text="Save")
-        mixture_save_btn.place(x=200, y=500)
+        bonus_save_btn = ctk.CTkButton(bonus_frame, text="Save")
+        bonus_save_btn.place(x=200, y=500)
 
     # =============================================
 
+#------------------------- Money | Bonus | Active --------------------------------------
+        # money | bonus | active frame
+        mba_frame = ctk.CTkFrame(container, corner_radius=20, width=500, height=300, fg_color=self.FRAME_BG_COLOR)
+        mba_frame.place(x=20, y=600)
+        mba_frame.pack_propagate(False)
+        mba_lbl = ctk.CTkLabel(mba_frame, text="Money | Bonus | Active", font=("Arial", 18, "bold"))
+        mba_lbl.place(x=150, y=20)
 
+#------------------- mba1 ----------------------------------------------------
+        lbl_1 = ctk.CTkLabel(mba_frame, text="1.", font=("Arial", 14, "bold"))
+        entry_1 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=70)
+        entry_1_1 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=40)
+        check_1 = ctk.CTkCheckBox(mba_frame, width=30, text="")
+
+        lbl_1.place(x=20, y=80)
+        entry_1.place(x=40, y=80)
+        entry_1_1.place(x=120, y=80)
+        check_1.place(x=170, y=80)
+        # ----------
+
+# ------------------- mba2 ----------------------------------------------------
+        lbl_2 = ctk.CTkLabel(mba_frame, text="2.", font=("Arial", 14, "bold"))
+        entry_2 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=70)
+        entry_2_2 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=40)
+        check_2 = ctk.CTkCheckBox(mba_frame, width=30, text="")
+
+        lbl_2.place(x=20, y=110)
+        entry_2.place(x=40, y=110)
+        entry_2_2.place(x=120, y=110)
+        check_2.place(x=170, y=110)
+        # ----------
+
+        # ------------------- mba3 ----------------------------------------------------
+        lbl_3 = ctk.CTkLabel(mba_frame, text="3.", font=("Arial", 14, "bold"))
+        entry_3 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=70)
+        entry_3_3 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=40)
+        check_3 = ctk.CTkCheckBox(mba_frame, width=30, text="")
+
+        lbl_3.place(x=20, y=140)
+        entry_3.place(x=40, y=140)
+        entry_3_3.place(x=120, y=140)
+        check_3.place(x=170, y=140)
+        # ----------
+
+        # ------------------- mba4 ----------------------------------------------------
+        lbl_4 = ctk.CTkLabel(mba_frame, text="4.", font=("Arial", 14, "bold"))
+        entry_4 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=70)
+        entry_4_4 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=40)
+        check_4 = ctk.CTkCheckBox(mba_frame, width=30, text="")
+
+        lbl_4.place(x=20, y=170)
+        entry_4.place(x=40, y=170)
+        entry_4_4.place(x=120, y=170)
+        check_4.place(x=170, y=170)
+        # ----------
+
+        # ------------------- mba5 ----------------------------------------------------
+        lbl_5 = ctk.CTkLabel(mba_frame, text="5.", font=("Arial", 14, "bold"))
+        entry_5 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=70)
+        entry_5_5 = ctk.CTkEntry(mba_frame, placeholder_text="0", width=40)
+        check_5 = ctk.CTkCheckBox(mba_frame, width=30, text="")
+
+        lbl_5.place(x=20, y=200)
+        entry_5.place(x=40, y=200)
+        entry_5_5.place(x=120, y=200)
+        check_5.place(x=170, y=200)
+        # ----------
 
 
 
