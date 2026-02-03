@@ -1,6 +1,6 @@
 import customtkinter as ctk
 import tkinter as tk
-from text_utils import add_rotated_text2, make_rounded_image
+from icon_utils import make_rounded_image
 from PIL import Image, ImageTk
 import os
 
@@ -10,19 +10,21 @@ class QRManager:
 
 
     def show_qr(self):
-        self.qr_frame = ctk.CTkFrame(self.app, fg_color="#020617", width=300, height=1080)
-        self.qr_frame.place(x=0, y=0)
 
         self.qr_click = tk.Label(self.app, bg="white", width=240, height=250)
         self.qr_payme = tk.Label(self.app, bg="white", width=240, height=250)
         self.qr_uzum = tk.Label(self.app, bg="white", width=240, height=250)
-        self.qr_click.place(x=5, y=20)
-        self.qr_payme.place(x=5, y=420)
-        self.qr_uzum.place(x=5, y=800)
+        self.qr_click.place(x=5, y=1650)
+        self.qr_payme.place(x=425, y=1650)
+        self.qr_uzum.place(x=820, y=1650)
 
-        add_rotated_text2(self.qr_frame, "Click", color="blue", size=28, x=245, y=90, width=20, height=60)
-        add_rotated_text2(self.qr_frame, "Payme", color="Cyan", size=28, x=245, y=480, width=20, height=65)
-        add_rotated_text2(self.qr_frame, "Uzum", color="Purple", size=28, x=245, y=860, width=20, height=60)
+        self.click_label = ctk.CTkLabel(self.app, text="Click", font=("Arial", 38, "bold"), text_color="blue", fg_color=self.app.ROOT_COLOR)
+        self.payme_label = ctk.CTkLabel(self.app, text="Payme", font=("Arial", 38, "bold"), text_color="cyan", fg_color=self.app.ROOT_COLOR)
+        self.uzum_label = ctk.CTkLabel(self.app, text="Uzum", font=("Arial", 38, "bold"), text_color="purple", fg_color=self.app.ROOT_COLOR)
+
+        self.click_label.place(x=80, y=1610)
+        self.payme_label.place(x=490, y=1610)
+        self.uzum_label.place(x=890, y=1610)
 
         self.click_qr_files = [
             f for f in os.listdir(self.app.CLICK_QR_FOLDER)
@@ -46,7 +48,7 @@ class QRManager:
 
         if self.qr_click_path.lower().endswith((".jpg", ".png")):
             img = Image.open(self.qr_click_path)
-            img = img.rotate(270, expand=True)
+            # img = img.rotate(270, expand=True)
             img = img.resize((240, 240), Image.LANCZOS)
             img = make_rounded_image(img, radius=35)  # 👈 MAGIC
             photo = ImageTk.PhotoImage(img)
@@ -57,7 +59,7 @@ class QRManager:
 
         if self.qr_payme_path.lower().endswith((".jpg", ".png")):
             img = Image.open(self.qr_payme_path)
-            img = img.rotate(270, expand=True)
+            # img = img.rotate(270, expand=True)
             img = img.resize((240, 240), Image.LANCZOS)
             img = make_rounded_image(img, radius=35)  # 👈 MAGIC
             photo = ImageTk.PhotoImage(img)
@@ -68,7 +70,7 @@ class QRManager:
 
         if self.qr_uzum_path.lower().endswith((".jpg", ".png")):
             img = Image.open(self.qr_uzum_path)
-            img = img.rotate(270, expand=True)
+            # img = img.rotate(270, expand=True)
             img = img.resize((240, 240), Image.LANCZOS)
             img = make_rounded_image(img, radius=35)  # 👈 MAGIC
             photo = ImageTk.PhotoImage(img)

@@ -1,47 +1,24 @@
 import tkinter as tk
-from PIL import Image, ImageDraw
 
-def add_rotated_text(parent, text, size=26, color="white"):
+#-------------------- Add rotated text -----------------------------------
+def add_rotated_text(parent, text, color="white", size=26, x=20, y=20, width=40, height=80):
     canvas = tk.Canvas(
         parent,
         bg=parent.cget("fg_color"),
         highlightthickness=0
     )
-    canvas.place(relwidth=1, relheight=1)
+    canvas.place(
+                    x=x,
+                    y=y,
+                    width=parent.cget("width") - x * 2,
+                    height=parent.cget("height") - y * 2
+    )
 
     canvas.create_text(
-        parent.winfo_reqwidth() // 2,
-        parent.winfo_reqheight() // 2,
+        (parent.cget("width") - x * 2) // 2,
+        (parent.cget("height") - y * 2) // 2,
         text=text.upper(),
         fill=color,
         font=("Arial", size, "bold"),
-        angle=270
+        angle=0  # <<< THIS IS THE KEY
     )
-
-def add_rotated_text2(parent, text, size=26, color="white", x=0, y=0, width=100, height=100):
-    canvas = tk.Canvas(
-        parent,
-        bg=parent.cget("fg_color"),
-        highlightthickness=0
-    )
-    canvas.place(x=x, y=y)
-
-    canvas.create_text(
-        width,
-        height,
-        text=text.upper(),
-        fill=color,
-        font=("Arial", size, "bold"),
-        angle=270
-    )
-
-def make_rounded_image(img, radius=30):
-    img = img.convert("RGBA")
-    w, h = img.size
-
-    mask = Image.new("L", (w, h), 0)
-    draw = ImageDraw.Draw(mask)
-    draw.rounded_rectangle((0, 0, w, h), radius=radius, fill=255)
-
-    img.putalpha(mask)
-    return img

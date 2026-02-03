@@ -1,7 +1,8 @@
 import subprocess
 
-
 def get_wifi_strength():
+    """Bu funksiya Kompyuter WiFi darajasini oladi va ko'rsatadi"""
+
     try:
         output = subprocess.check_output(
             ["iwconfig"],

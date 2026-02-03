@@ -1,3 +1,12 @@
+"""
+    Bu modul ekranga Reklama chiqarish uchun ishlatiladi.
+    Ekranning 2ta joyiga reklama qo'ysa bo'ladi: Ekranni o'ziga agar 20 sekund mobaynida
+    hech qanday harakat bo'lmasa reklama chiqadi (play_ad). Ikkinchi ekranni o'ng tarafiga bo'sh
+    joyiga reklama qo'ysa bo'ladi (play_right_ad).
+    Ikki xil reklama qo'ysa bo'ladi: rasm va video
+
+"""
+
 import os
 import time
 import tkinter as tk
@@ -6,6 +15,10 @@ import customtkinter as ctk
 from video import play_video_vlc
 
 class AdsManager:
+    """
+    Bu reklama menejeri main.py kodida ishlatilgan
+    """
+
     def __init__(self, app):
         self.app = app
         self.ads_visible = False
@@ -15,13 +28,26 @@ class AdsManager:
 
     # ---------------- IDLE CHECK ----------------
     def check_idle(self):
+        """
+        Bu funksiya har sekundda ekranda harakat bo'lganini kuzatib turadi
+        Agar (IDLE_TIME_SECONDS) sekund harakat kuzatilmasa show_ads() funksiyasini chaqirdai,
+        yani ekranda reklama ko'rsatadi
+        """
         if not self.ads_visible:
             if time.time() - self.app.last_activity_time > self.app.IDLE_TIME_SECONDS:
                 self.show_ads()
         self.app.after(1000, self.check_idle)
+#=================
 
-    # ---------------- MAIN ADS ------------------
+
+#----------------- MAIN ADS ------------------------
     def show_ads(self):
+        """
+         Bu funksiya Ekranga reklama qo'yish uchun frame va label yaratadi
+         va ADS_FOLDERdan reklama uchun yuklangan fayllarni ads_files listiga joylidi
+         Bu funksiya (check_idle) funksiyasi ichida chaqiriladi
+        """
+
         self.ads_visible = True
 
         self.ads_frame = ctk.CTkFrame(self.app, fg_color="black")
@@ -36,8 +62,16 @@ class AdsManager:
         ]
 
         self.play_ad()
+#==================
 
+
+#------------------- HIDE ADS -----------------------
     def hide_ads(self):
+        """
+        Bu funksiya Agar ekranda qandaydir harakat bo'lsa reklamani yashirib, dasturni ko'rsatadi
+        Bu funksiya main.py dagi (user_activity) funkiyasida chaqiriladi
+        """
+
         self.ads_visible = False
 
         if hasattr(self, "vlc_player"):
@@ -46,8 +80,17 @@ class AdsManager:
 
         if hasattr(self, "ads_frame"):
             self.ads_frame.destroy()
+#==================
 
+
+#------------------ Play AD --------------------------
     def play_ad(self):
+        """
+        Bu funksiya ekranga reklamani chiqaradi. Agar rasmlar bo'lsa har 5 senkunda rasmlarni
+        o'tkazib ko'rsatadi, agar video bo'lsa (play_video_vlc) funksiyasi chaqiriladi.
+        Bu funksiya (show_ads) va (next_ad) funksiyasida chaqirilgan
+        """
+
         if not self.ads_visible:
             return
 
@@ -65,15 +108,30 @@ class AdsManager:
             self.app.after(5000, self.next_ad)
         else:
             self.vlc_player = play_video_vlc(self.ad_label, path)
+#===================
 
+
+#------------------- NEXT AD ------------------------
     def next_ad(self):
+        """
+        Bu funksiya keyingi reklamaga o'tqazadi
+        Bu funksiya (play_ad) funksiyasida chaqirilgan
+        """
+
         self.current_ad = (self.current_ad + 1) % len(self.ads_files)
         self.play_ad()
+#=====================
 
     # ---------------- RIGHT ADS -----------------
     def show_right_ads(self):
-        self.right_frame = ctk.CTkFrame(self.app, fg_color="black", width=600, height=450)
-        self.right_frame.place(x=450, y=600)
+        """
+        Bu funksiya o'ng tarafdagi reklamani ko'rsatish uchun frame va Label yaratadi
+        va main.py dagi RIGHT_ADS_FOLDER papkasidagi reklama fayllarini yuklaydi
+        Bu funksiya main.py da chaqiriladi
+        """
+
+        self.right_frame = ctk.CTkFrame(self.app, fg_color="black", width=450, height=600)
+        self.right_frame.place(x=650, y=800)
 
         self.right_label = tk.Label(self.right_frame, bg="black")
         self.right_label.place(relx=0, rely=0, relwidth=1, relheight=1)
@@ -84,8 +142,18 @@ class AdsManager:
         ]
 
         self.play_right_ad()
+#===================
 
+
+#---------------- PLAY RIGHT AD -----------------------
     def play_right_ad(self):
+        """
+        Bu funksiya o'ng tarafda reklamani chiqarib beradi.
+            Agar reklama rasm bo'lsa har 5 sekunda rasmlarni almashtirib turadi,
+            Agar reklama video bo'lsa (play_video_vlc) funksiyasini chqiradi
+            Bu funksiya (show_right_ads)  va (play_right_ad) funksiyasi ichida chaqiriladi
+        """
+
         path = os.path.join(self.app.RIGHT_ADS_FOLDER, self.right_files[self.current_right_ad])
 
         if path.lower().endswith((".jpg", ".png")):
@@ -97,39 +165,15 @@ class AdsManager:
             self.app.after(5000, self.next_right_ad)
         else:
             self.vlc_right_player = play_video_vlc(self.right_label, path)
+#====================
 
+
+#---------------- NEXT RIGHT AD --------------------------
     def next_right_ad(self):
+        """
+        Bu funksiya keyingi reklamaga o'tkazish uchun ishlatiladi
+        """
+
         self.current_right_ad = (self.current_right_ad + 1) % len(self.right_files)
         self.play_right_ad()
-
-
-    # def show_bottom_ad(self):
-    #     self.bottom_frame = ctk.CTkFrame(self.app, fg_color="red", width=250, height=1080)
-    #     self.bottom_frame.place(x=0, y=0)
-    #
-    #     self.bottom_label = tk.Label(self.bottom_frame, bg="red")
-    #     self.bottom_label.place(relx=0, rely=0, relwidth=1, relheight=1)
-    #
-    #     self.bottom_files = [
-    #         f for f in os.listdir(self.app.BOTTOM_ADS_FOLDER)
-    #         if f.lower().endswith((".jpg", ".png", ".mp4"))
-    #     ]
-    #
-    #     self.play_bottom_ad()
-    #
-    # def play_bottom_ad(self):
-    #     path = os.path.join(self.app.BOTTOM_ADS_FOLDER, self.bottom_files[self.current_bottom_ad])
-    #
-    #     if path.lower().endswith((".jpg", ".png")):
-    #         img = Image.open(path).resize((1080, 250))
-    #         img = img.rotate(270, expand=True)
-    #         photo = ImageTk.PhotoImage(img)
-    #         self.bottom_label.config(image=photo)
-    #         self.bottom_label.image = photo
-    #         self.app.after(5000, self.next_bottom_ad)
-    #     else:
-    #         self.vlc_bottom_player = play_video_vlc(self.bottom_label, path, scaling=0.5)
-    #
-    # def next_bottom_ad(self):
-    #     self.current_bottom_ad = (self.current_bottom_ad + 1) % len(self.bottom_files)
-    #     self.play_bottom_ad()
+#=====================

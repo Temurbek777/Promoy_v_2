@@ -1,7 +1,12 @@
 import vlc
 
 def play_video_vlc(widget, path, scaling=0):
-    instance = vlc.Instance('--video-filter=rotate', '--rotate-angle=-90.0')
+    """
+    Bu funksiya reklama videosini vlc media playerida ishlatib beradi
+    Bu funksiya ads.py modulida play_da va play_right_ad funksiyalarida chaqriligan
+    """
+
+    instance = vlc.Instance()
     player = instance.media_player_new()
 
     media = instance.media_new(path)

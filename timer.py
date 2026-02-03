@@ -19,7 +19,7 @@ class TimerManager:
 
         if self.remaining_seconds <= 0:
             self.timer_running = False
-            self.app.center_canvas.itemconfig(self.app.center_text_id, text="DONE")
+            self.app.status_bar.center_canvas.itemconfig(self.app.center_text_id, text="DONE")
             return
 
         self.update_timer_display()
@@ -29,15 +29,15 @@ class TimerManager:
     def reset_timer(self):
         self.timer_running = False
         self.remaining_seconds = 120
-        self.app.center_canvas.itemconfig(self.app.center_text_id, text="READY")
+        self.app.status_bar.center_canvas.itemconfig(self.app.status_bar.center_text_id, text="READY")
 
     def update_timer_display(self):
         minutes = self.remaining_seconds // 60
         seconds = self.remaining_seconds % 60
         time_str = f"{minutes:02d}:{seconds:02d}"
 
-        self.app.center_canvas.itemconfig(
-            self.app.center_text_id,
+        self.app.status_bar.center_canvas.itemconfig(
+            self.app.status_bar.center_text_id,
             text=time_str
         )
 
