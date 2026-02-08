@@ -21,6 +21,7 @@ class StatusBarManager:
         self.center_text_id = 0
         self.start_btn = ""
         self.reset_btn = ""
+        self.scroll_btn = ""
 
 
 #--------------- Update Time -----------------------------
@@ -89,7 +90,7 @@ class StatusBarManager:
         w = self.center_canvas.winfo_width()
         h = self.center_canvas.winfo_height()
 
-        self.center_text_id = self.center_canvas.create_text(w // 2, h // 2,text="READY", fill="white", font=("Arial", 210, "bold"), angle=0)
+        self.center_text_id = self.center_canvas.create_text(w // 2, h // 2,text="", fill="white", font=("Arial", 210, "bold"), angle=0)
 #=================
 
         # START button
@@ -99,3 +100,16 @@ class StatusBarManager:
         # RESET button
         self.reset_btn = ctk.CTkButton(self.app.center_frame, text="RESET",width=160, height=50, font=("Arial", 22, "bold"), fg_color="#7f1d1d", hover_color="#991b1b", command=self.app.timer.reset_timer)
         self.reset_btn.place(relx=0.7, rely=0.9, anchor="center")
+
+        self.scroll_btn = ctk.CTkButton(
+            self.app.center_frame,
+            text="SCROLL",
+            width=160,
+            height=50,
+            font=("Arial", 22, "bold"),
+            fg_color="#1d4ed8",
+            hover_color="#2563eb",
+            command=lambda: self.app.timer.start_scrolling_text("WASH IN PROGRESS")
+        )
+
+        self.scroll_btn.place(relx=0.5, rely=0.8, anchor="center")

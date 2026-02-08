@@ -102,7 +102,7 @@ class CarWashApp(ctk.CTk):
 
     def build_ui2(self):
         """
-        Bu funnsiya desktop appda asosiy oynani yaratadi, ya'ni barcha elementlar
+        Bu funksiya desktop appda asosiy oynani yaratadi, ya'ni barcha elementlar
         suv, pena, vosk, pena, aktiv ximiya, osmos, pause yozuvlarini yaratadi
         """
 
